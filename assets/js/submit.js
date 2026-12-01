@@ -3,7 +3,7 @@
   'use strict';
 
   // Paste your Google Apps Script web app URL here (it ends with /exec)
-  var SCRIPT_URL = 'https://script.googleusercontent.com/macros/echo?user_content_key=AUkAhnQe4vgA9prrV90VatIU6HTQX8nZDTEfnHwfsnwrKJM2cql4HdL6slVYUqwXHirT2F-tlZDx21o5hgCzcXFlgXE7bwnsOpK2l1_HjjfC-yd45clqV03LiHS6r4A-A2pYq7E5rUqsDh4Qf2CRwZb77VNfJkhze-4thSAMhwftDSewpKQX4iA10wwffSa7ZjTqao78hOq8DdKAq_y6xeFG4kGZZPozse_usaPnYGk2ZgWDd0b_n-fkyUdnMCodpwoOARyTsymt6KGqi6Fivli1Winmoe5PmQ&lib=Ms3cqmTiR4Yq8TySmoU1vyDEXzMQOmQZI';
+  var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby4XAK9zSny65-0Mz7VzeglDZsgEcC69tOBmveyMwtCB76jfeJU51p0RfzlbqYubNp8/exec';
 
   var FALLBACK_EMAIL = 'mavis.journal.editor@gmail.com';
   var MAX_MANUSCRIPT = 10 * 1024 * 1024;
