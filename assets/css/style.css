@@ -44,3 +44,21 @@ a.button{display:inline-block;background:var(--accent2);color:white;padding:.5re
 
 /* Article meta */
 .article-meta{font-size:.9rem;color:var(--muted);margin-bottom:1rem}
+
+/* Submission form */
+.submit-form{display:grid;gap:1rem;margin-top:.6rem;max-width:640px;font-family:var(--sans)}
+.form-row{display:grid;gap:.3rem}
+.form-row label{font-weight:600;font-size:.95rem}
+.form-row input[type=text],.form-row input[type=email],.form-row input[type=tel],.form-row input[type=file]{width:100%;padding:.55rem .7rem;border:1px solid #d1d5db;border-radius:6px;font:inherit;background:#fff}
+.form-row input:focus,.form-check input:focus,.submit-form button:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+.form-hint{font-size:.85rem;color:var(--muted)}
+.form-check{display:flex;gap:.6rem;align-items:flex-start;font-size:.95rem}
+.form-check input{margin-top:.3rem}
+.submit-form button{justify-self:start;background:var(--accent2);color:#fff;border:0;border-radius:6px;padding:.6rem 1.2rem;font:inherit;font-weight:600;cursor:pointer}
+.submit-form button:disabled{opacity:.6;cursor:wait}
+.form-status{padding:.7rem .9rem;border-radius:6px;font-size:.95rem}
+.form-status:empty{display:none}
+.form-status.info{background:#eff6ff;color:#1e3a8a}
+.form-status.ok{background:#ecfdf5;color:#065f46}
+.form-status.error{background:#fef2f2;color:#991b1b}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}

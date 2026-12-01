@@ -36,24 +36,77 @@
   <ul>
     <li>Language: English</li>
     <li>Length: 6,000–8,000 words (research articles)</li>
-    <li>Format: PDF for initial submission</li>
+    <li>Format: PDF preferred for initial submission (DOC and DOCX also accepted)</li>
     <li>References: IEEE or APA style</li>
   </ul><br>
 
-  <h3>Submission Procedure</h3>
+  <h3 id="submit">Submission Procedure</h3>
   <p>
-    Authors should submit manuscripts via email to:
-    <a href="mailto:mavis.journal@protonmail.com">mavis.journal@protonmail.com</a>
-  </p>
-
-  <p>
-    Each submission must include:
+    Authors submit manuscripts through the form below. Each submission must include:
   </p>
   <ul>
-    <li>Manuscript file</li>
-    <li>Cover letter</li>
-    <li>Declaration of originality</li>
-  </ul><br>
+    <li>Manuscript file (PDF, DOC or DOCX, up to 10 MB)</li>
+    <li>Cover letter (optional file, up to 5 MB)</li>
+    <li>Declaration of originality (tick the box in the form)</li>
+  </ul>
+  <p class="small">
+    A confirmation email with a reference number is sent to the address you provide.
+    We will get back to you within 2 weeks.
+  </p><br>
+
+  <form id="submission-form" class="submit-form">
+    <div class="form-row">
+      <label for="f-name">Full name</label>
+      <input type="text" id="f-name" name="name" maxlength="120" autocomplete="name" required>
+    </div>
+    <div class="form-row">
+      <label for="f-email">Email address</label>
+      <input type="email" id="f-email" name="email" maxlength="254" autocomplete="email" required>
+    </div>
+    <div class="form-row">
+      <label for="f-phone">Phone number</label>
+      <input type="tel" id="f-phone" name="phone" maxlength="25" autocomplete="tel" required>
+    </div>
+    <div class="form-row">
+      <label for="f-inst">Institution, college or company</label>
+      <input type="text" id="f-inst" name="institution" maxlength="200" autocomplete="organization" required>
+    </div>
+    <div class="form-row">
+      <label for="f-title">Manuscript title</label>
+      <input type="text" id="f-title" name="title" maxlength="300" required>
+    </div>
+    <div class="form-row">
+      <label for="f-ms">Manuscript</label>
+      <input type="file" id="f-ms" name="manuscript" accept=".pdf,.doc,.docx" required>
+      <span class="form-hint">PDF, DOC or DOCX, up to 10 MB</span>
+    </div>
+    <div class="form-row">
+      <label for="f-cover">Cover letter (optional)</label>
+      <input type="file" id="f-cover" name="cover" accept=".pdf,.doc,.docx">
+      <span class="form-hint">PDF, DOC or DOCX, up to 5 MB</span>
+    </div>
+
+    <div class="hp" aria-hidden="true">
+      <label for="f-website">Leave this field empty</label>
+      <input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off">
+    </div>
+
+    <label class="form-check">
+      <input type="checkbox" name="declaration" required>
+      <span>I declare that this work is original, is not under review elsewhere, and all authors agree to this submission.</span>
+    </label>
+    <label class="form-check">
+      <input type="checkbox" name="consent" required>
+      <span>I agree to my details being used to process this submission, as described in the <a href="./privacy.html">Privacy Policy</a>.</span>
+    </label>
+
+    <button type="submit">Submit manuscript</button>
+    <div id="submit-status" class="form-status" role="status" aria-live="polite"></div>
+  </form>
+  <p class="small">
+    If the form does not work, email your files to
+    <a href="mailto:mavis.journal.editor@gmail.com">mavis.journal.editor@gmail.com</a>.
+  </p><br>
 
   <h3>Publication Charges</h3>
   <p>
@@ -88,5 +141,6 @@
     <a href="./privacy.html">Privacy Policy</a>
   </p>
 </footer>
+  <script src="../assets/js/submit.js" defer></script>
 </body>
 </html>
