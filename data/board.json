@@ -3,22 +3,22 @@
   "development_note": "MaVis is actively expanding its international editorial board by inviting senior researchers and academicians from diverse institutions and countries. Additional editors and reviewers will be announced as they are appointed.",
   "members": [
     {
-      "id": "m-001",
-      "name": "Ms. Maya.A.K.R",
-      "role": "Editor-in-Chief",
+      "name": "Maya A.K.R",
+      "role": "Editorial Board Member",
       "affiliation": "Department of Computer Science and Applications, Bangalore University, India",
-      "details": "Over 10 years of teaching and research experience; PhD (submitted / in progress)",
+      "details": "Over 10 years of teaching and research experience;(PhD)",
       "profile_url": "",
-      "visible": true
+      "visible": true,
+      "id": "m-001"
     },
     {
-      "id": "m-002",
-      "name": "Mr.Vilas.K.N",
-      "role": "Managing Editor",
-      "affiliation": "IT Professional, Industry Practitioner",
+      "name": "Vilas K.N",
+      "role": "Editor-in-Chief",
+      "affiliation": "AI Engineer, Industry Practitioner",
       "details": "Responsible for journal operations, systems, and publication workflow",
       "profile_url": "",
-      "visible": true
+      "visible": true,
+      "id": "m-002"
     }
   ]
 }
