@@ -6,40 +6,5 @@
     "publisher": "Independent Academic Publisher, India",
     "site": "https://mavis-journal.org"
   },
-  "articles": [
-    {
-      "id": "mavis-2026-001",
-      "article_type": "Original Research Article",
-      "title": "Vilas_KN_Resume",
-      "authors": [
-        {
-          "name": "akr, maya",
-          "affiliation": "Bangalore university",
-          "orcid": ""
-        },
-        {
-          "name": "k n, vilas",
-          "affiliation": "varthur",
-          "orcid": ""
-        }
-      ],
-      "received": "2026-11-06",
-      "accepted": "2026-11-13",
-      "published": "2026-12-06",
-      "volume": 1,
-      "issue": 1,
-      "article_number": "e001",
-      "abstract": "AI Engineer who builds practical, reliable LLM agents/systems that plan, act, validate their own output, and recover\r\nfrom failure. Strong in Python, Agent Orchestration, Context/prompt engineering, and self-hosted model\r\ndeployment, with a focus on the guardrail and validation logic that makes agentic AI trustworthy on real tasks",
-      "keywords": [
-        "deep learning",
-        "Artificial intelligence",
-        "LLM",
-        "Gen AI"
-      ],
-      "pdf": "mavis-2026-001.pdf",
-      "doi": "",
-      "sample": false,
-      "noindex": false
-    }
-  ]
+  "articles": []
 }

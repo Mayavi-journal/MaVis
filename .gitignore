@@ -1,0 +1,5 @@
+tools/.env
+data/backups/
+data/.articles.json.bak
+__pycache__/
+*.pyc

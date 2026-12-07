@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Become a Reviewer – MaVis</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="header"><div class="container"><h1 class="journal-title">MaVis</h1><div class="journal-sub">An International Journal of Intelligent Systems Research</div></div></header>
+  <nav class="nav">
+    <a href="../index.html">Home</a>
+    <a href="./aims-scope.html">Aims &amp; Scope</a>
+    <a href="./editorial-board.html">Editorial Board</a>
+    <a href="./issues.html">Issues</a>
+    <a href="./authors.html">For Authors</a>
+    <a href="./peer-review.html">Peer Review</a>
+    <a href="./reviewers.html">Become a Reviewer</a>
+    <a href="./ethics.html">Publication Ethics</a>
+    <a href="./contact.html">Contact</a>
+  </nav>
+
+  <main class="container">
+    <section class="card">
+      <h2 class="h2">Become a Reviewer</h2>
+
+      <p>
+        Peer review depends on the time and expertise of researchers and practitioners.
+        If you work in artificial intelligence, machine learning, intelligent systems,
+        learning analytics, decision support or a related area, we would be glad to have you
+        on our reviewer panel.
+      </p><br>
+
+      <ul>
+        <li>Reviewers are invited for a specific manuscript that matches their expertise.</li>
+        <li>Registering does not oblige you to accept any request.</li>
+        <li>Reviews are handled in confidence, as described in our <a href="./peer-review.html">peer review process</a>.</li>
+        <li>The editorial office checks every application before a reviewer is approved.</li>
+      </ul><br>
+
+      <form id="reviewer-form" class="submit-form">
+        <div class="form-row">
+          <label for="r-name">Full name</label>
+          <input type="text" id="r-name" name="name" maxlength="120" autocomplete="name" required>
+        </div>
+        <div class="form-row">
+          <label for="r-email">Email address</label>
+          <input type="email" id="r-email" name="email" maxlength="254" autocomplete="email" required>
+        </div>
+        <div class="form-row">
+          <label for="r-phone">Phone number (optional)</label>
+          <input type="tel" id="r-phone" name="phone" maxlength="25" autocomplete="tel">
+        </div>
+        <div class="form-row">
+          <label for="r-inst">Institution, college or company</label>
+          <input type="text" id="r-inst" name="institution" maxlength="200" autocomplete="organization" required>
+        </div>
+        <div class="form-row">
+          <label for="r-desig">Designation (for example Assistant Professor, Research Scientist)</label>
+          <input type="text" id="r-desig" name="designation" maxlength="120">
+        </div>
+        <div class="form-row">
+          <label for="r-exp">Areas of expertise</label>
+          <textarea id="r-exp" name="expertise" rows="4" maxlength="1000" required></textarea>
+          <span class="form-hint">For example: natural language processing, educational data mining, time-series forecasting</span>
+        </div>
+        <div class="form-row">
+          <label for="r-prof">Profile link (optional)</label>
+          <input type="text" id="r-prof" name="profile_url" maxlength="300" placeholder="https://...">
+          <span class="form-hint">Google Scholar, ORCID, institutional page or LinkedIn</span>
+        </div>
+
+        <div class="hp" aria-hidden="true">
+          <label for="r-website">Leave this field empty</label>
+          <input type="text" id="r-website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <label class="form-check">
+          <input type="checkbox" name="consent" required>
+          <span>I agree to my details being stored by the journal to contact me about review requests, as described in the <a href="./privacy.html">Privacy Policy</a>.</span>
+        </label>
+
+        <button type="submit">Register as reviewer</button>
+        <div id="reviewer-status" class="form-status" role="status" aria-live="polite"></div>
+      </form>
+      <p class="small">
+        If the form does not work, email your details to
+        <a href="mailto:mavis.journal.editor@gmail.com">mavis.journal.editor@gmail.com</a>.
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 MaVis – An International Journal of Intelligent Systems Research</p>
+    <p>ISSN: XXXX-XXXX (Online) | Publisher: Independent Academic Publisher, India</p>
+    <p>
+      <a href="./ethics.html">Publication Ethics</a> |
+      <a href="./peer-review.html">Peer Review</a> |
+      <a href="./copyright.html">Copyright &amp; Open Access</a> |
+      <a href="./privacy.html">Privacy Policy</a>
+    </p>
+  </footer>
+  <script src="../assets/js/reviewer.js" defer></script>
+</body>
+</html>

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Generate article pages, pages/issues.html and sitemap.xml from data/articles.json.
+"""Generate article pages, pages/issues.html, pages/editorial-board.html and sitemap.xml
+from data/articles.json and data/board.json.
 
 Usage (from the repo root):  python tools/build.py
 The PDF of each article must be placed by hand in articles/<id>/<pdf file name>.
@@ -55,6 +56,7 @@ NAV = """  <nav class="nav">
     <a href="/pages/issues.html">Issues</a>
     <a href="/pages/authors.html">For Authors</a>
     <a href="/pages/peer-review.html">Peer Review</a>
+    <a href="/pages/reviewers.html">Become a Reviewer</a>
     <a href="/pages/ethics.html">Publication Ethics</a>
     <a href="/pages/contact.html">Contact</a>
   </nav>"""
@@ -205,6 +207,75 @@ def issues_page():
 """
 
 
+BOARD_FILE = ROOT / "data" / "board.json"
+# (role stored in board.json, heading when one person, heading when several)
+ROLES = [("Editor-in-Chief", "Editor-in-Chief", "Editors-in-Chief"),
+         ("Managing Editor", "Managing Editor", "Managing Editors"),
+         ("Associate Editor", "Associate Editor", "Associate Editors"),
+         ("Editorial Board Member", "Editorial Board Member", "Editorial Board Members"),
+         ("Advisory Board Member", "Advisory Board Member", "Advisory Board")]
+
+
+def board_page():
+    B = json.loads(BOARD_FILE.read_text(encoding="utf-8"))
+    members = [m for m in B.get("members", []) if m.get("visible", True)]
+    blocks = []
+    for role, one, many in ROLES:
+        group = [m for m in members if m["role"] == role]
+        if not group:
+            continue
+        head = one if len(group) == 1 else many
+        items = []
+        for m in group:
+            name = esc(m["name"])
+            if m.get("profile_url"):
+                name = f'<a href="{esc(m["profile_url"])}" rel="noopener" target="_blank">{name}</a>'
+            lines = [f"<strong>{name}</strong>"]
+            if m.get("affiliation"):
+                lines.append(esc(m["affiliation"]))
+            if m.get("details"):
+                lines.append(f'<span class="small">{esc(m["details"])}</span>')
+            items.append("    <p>\n      " + "<br>\n      ".join(lines) + "\n    </p>")
+        blocks.append(f'    <h3 style="margin-top:1.2rem;"><u>{esc(head)}</u></h3>\n' + "\n".join(items))
+    nav = NAV.replace('href="/pages/', 'href="./').replace('href="/index.html"', 'href="../index.html"')
+    footer = FOOTER.replace('href="/pages/', 'href="./')
+    joined = "\n".join(blocks)
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Editorial Board – MaVis</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="header"><div class="container"><h1 class="journal-title">MaVis</h1><div class="journal-sub">An International Journal of Intelligent Systems Research</div></div></header>
+{nav}
+
+  <main class="container">
+  <section class="card">
+    <h2 class="h2">Editorial Board</h2>
+
+    <p class="lead">
+      {esc(B.get("intro", ""))}
+    </p><br>
+
+{joined}
+
+    <h3 style="margin-top:1.5rem;">Editorial Development</h3>
+    <p class="small">
+      {esc(B.get("development_note", ""))}
+    </p>
+    <p style="margin-top:1rem;"><a class="button" href="./reviewers.html">Become a Reviewer</a></p>
+  </section>
+</main>
+
+{footer}
+</body>
+</html>
+"""
+
+
 def sitemap():
     urls = [SITE + "/"]
     urls += [f"{SITE}/pages/{p.name}" for p in sorted((ROOT / "pages").glob("*.html"))]
@@ -223,6 +294,9 @@ def main():
         print("wrote", f'articles/{a["id"]}/index.html')
     (ROOT / "pages" / "issues.html").write_text(issues_page(), encoding="utf-8")
     print("wrote pages/issues.html")
+    if BOARD_FILE.exists():
+        (ROOT / "pages" / "editorial-board.html").write_text(board_page(), encoding="utf-8")
+        print("wrote pages/editorial-board.html")
     (ROOT / "sitemap.xml").write_text(sitemap(), encoding="utf-8")
     print("wrote sitemap.xml")
 
